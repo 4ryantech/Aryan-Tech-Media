@@ -2,7 +2,7 @@
 <html lang="ku" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Aryan Tech | Official Hub</title>
 
     <script>
@@ -10,7 +10,6 @@
       w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
     var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
     ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
-
       ttq.load('D63TC0BC77UA3CNADJ90'); 
       ttq.page();
     }(window, document, 'ttq');
@@ -34,63 +33,79 @@
     <style>
         :root {
             --gold: #facc15;
-            --dark: #020617;
-            --glass: rgba(255, 255, 255, 0.03);
+            --dark-blue: #0f172a;
+            --black: #020617;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        
         body { 
-            background: radial-gradient(circle at center, #0f172a, #020617); 
+            background: radial-gradient(circle at center, var(--dark-blue), var(--black)); 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
             display: flex; justify-content: center; align-items: center; 
-            min-height: 100vh; color: white; overflow: hidden;
+            min-height: 100vh; color: white; 
+            padding: 20px; /* بۆ ئەوەی لە مۆبایل نەنووسێت بە لێوارەکانەوە */
         }
-        .container { width: 90%; max-width: 420px; position: relative; z-index: 1; }
-        
+
+        .container { 
+            width: 100%; 
+            max-width: 400px; /* قەبارەیەکی گونجاو بۆ هەموو مۆبایلێک */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
         .glass-card { 
-            background: var(--glass); 
-            padding: 40px 25px; border-radius: 40px; text-align: center; 
-            border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px);
-            box-shadow: 0 50px 100px rgba(0,0,0,0.8);
-            animation: slideUp 0.7s ease-out;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03); 
+            padding: 35px 20px; border-radius: 35px; text-align: center; 
+            border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
         }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* باگراوەندی نوێ بۆ دروشمی سەرەوە */
+        .top-header { 
+            background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.15), transparent);
+            color: var(--gold); 
+            font-size: 0.9rem; 
+            font-weight: 700; 
+            padding: 8px 15px;
+            margin-bottom: 15px; 
+            border-radius: 10px;
+            border-bottom: 1px solid rgba(250, 204, 21, 0.2);
+            display: inline-block;
+        }
+
+        h1 { font-size: 2.3rem; font-weight: 900; color: #fff; margin-bottom: 10px; letter-spacing: 1px; }
         
-        .top-header { color: var(--gold); font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
-        h1 { font-size: 2.5rem; font-weight: 900; background: linear-gradient(to right, #ffffff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
-        .slogan { color: #cbd5e1; font-size: 0.85rem; line-height: 1.5; margin-bottom: 25px; }
-        
-        .action-call { color: var(--gold); font-size: 1rem; font-weight: 700; margin-bottom: 15px; background: rgba(250, 204, 21, 0.1); display: inline-block; padding: 5px 20px; border-radius: 50px; }
+        .slogan { color: #94a3b8; font-size: 0.85rem; line-height: 1.6; margin-bottom: 25px; }
+
+        .action-call { color: #fff; font-size: 0.95rem; font-weight: 600; margin-bottom: 20px; opacity: 0.9; }
 
         .btn { 
-            display: flex; align-items: center; padding: 16px 22px; margin: 12px 0; 
-            border-radius: 20px; text-decoration: none; color: white; font-weight: 600; 
-            font-size: 1.05rem; transition: 0.3s all; 
-            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); 
+            display: flex; align-items: center; padding: 15px 20px; margin: 12px 0; 
+            border-radius: 18px; text-decoration: none; color: white; font-weight: 600; 
+            font-size: 1rem; transition: 0.3s all; 
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); 
+            width: 100%; /* دوگمەکان پڕ بە کارتەکە دەبن */
         }
-        .btn:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-3px); border-color: var(--gold); }
+        .btn:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.1); }
         
-        .btn i { font-size: 1.5rem; margin-left: 15px; width: 30px; }
+        .btn i { font-size: 1.4rem; margin-left: 12px; width: 25px; text-align: center; }
         .btn span { flex-grow: 1; text-align: right; }
         
         .whatsapp { color: #25D366; } .viber { color: #7360f2; } .snapchat { color: #FFFC00; } .instagram { color: #dc2743; } .call { color: #ffffff; }
         
-        .footer { margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
-        .footer b { color: var(--gold); font-size: 1.1rem; display: block; margin-bottom: 4px; }
-        .footer p { font-size: 0.9rem; opacity: 0.85; color: #ffffff; }
-
-        .orb { position: absolute; border-radius: 50%; filter: blur(100px); z-index: -1; opacity: 0.15; }
-        .orb-1 { width: 300px; height: 300px; background: #3b82f6; top: -100px; left: -100px; }
-        .orb-2 { width: 250px; height: 250px; background: var(--gold); bottom: -50px; right: -50px; }
+        .footer { margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; }
+        .footer b { color: var(--gold); font-size: 1.1rem; display: block; margin-bottom: 5px; }
+        .footer p { font-size: 0.85rem; opacity: 0.8; }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        
         <div class="glass-card">
             <div class="top-header">قازانجی ئێوە قازانجی ئێمەیە</div>
+            
             <h1>ARYAN TECH</h1>
             <p class="slogan">دوودڵ مەبە لە هەڵبژاردنی ئاریان تێک، ئێمە لێرەین بۆ قازانجی ئێوە و گەشەپێدانی کارەکانتان.</p>
 
